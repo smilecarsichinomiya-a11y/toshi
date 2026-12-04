@@ -1,0 +1,12 @@
+shots/
+.taste-skill/*
+!.taste-skill/waivers.json
+assets/backgrounds/
+assets/components/
+assets/diagrams/
+assets/effects/
+assets/icons/
+assets/objects/
+assets/photos/
+assets/scenes/
+assets/starter.html
