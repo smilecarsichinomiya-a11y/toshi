@@ -1,7 +1,0 @@
-[
- {"check": "street-number", "target": "script[type=\"application/ld+json\"]", "reason": "the client's own shop address, shown on its current page and in its legally required Kobutsusho listing; kept in the JSON-LD for local search"},
- {"check": "postcode", "target": "script[type=\"application/ld+json\"]", "reason": "the client's own postcode, already in its current JSON-LD for local search; the existing page is the brief"},
- {"check": "phone-number", "target": "script[type=\"application/ld+json\"]", "reason": "the client's real telephone in its JSON-LD, from its existing page (the brief)"},
- {"check": "phone-number", "target": "header.nav.nav--centre", "reason": "the client's real phone number, the page's main conversion path, from its existing page (the brief)"},
- {"check": "assets", "target": "(the page)", "reason": "googletagmanager.com is blocked in this sandbox only; it is the client's own analytics tag, kept as on the live page"}
-]
