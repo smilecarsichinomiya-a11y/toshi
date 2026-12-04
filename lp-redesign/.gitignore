@@ -10,3 +10,5 @@ assets/objects/
 assets/photos/
 assets/scenes/
 assets/starter.html
+assets/ui/*
+!assets/ui/cards.css
