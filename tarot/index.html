@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宵紅 タロット占い</title>
+<meta name="claude:search" content="日本語のタロット占いアプリ。深紅のベルベットの上でウェイト版78枚を自分の手で混ぜ、扇から選び、めくって読む。一枚引き、三枚引き、二人の心、ケルト十字。正位置と逆位置、恋、仕事とお金の解釈、札の図鑑、占いの日記つき。Tarot card reading, Rider-Waite-Smith deck, fortune telling.">
+<link rel="icon" href="img/back.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Antique&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="velvet" aria-hidden="true"></canvas>
+
+<header>
+  <a class="mark" href="#">宵紅</a>
+  <nav aria-label="メニュー">
+    <a href="#" data-nav="home">占う</a>
+    <a href="#cards" data-nav="cards">札の図鑑</a>
+    <a href="#diary" data-nav="diary">日記</a>
+    <button id="sound" type="button" aria-pressed="false">音を出す</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="view">
+    <div class="hand" aria-hidden="true">
+      <img src="img/m18.webp" alt=""><img src="img/m15.webp" alt=""><img src="img/m02.webp" alt="">
+    </div>
+    <h1><span class="name">宵紅</span><span class="kind">よいべに　タロット占い</span></h1>
+    <form id="ask">
+      <p id="moon"></p>
+      <label for="question">占いたいこと</label>
+      <textarea id="question" rows="2" maxlength="120" placeholder="例：あの人の気持ちが知りたい"></textarea>
+      <p class="hint">書かずに、心の中で思うだけでも占えます。</p>
+      <fieldset class="topics"><legend>何について読みますか</legend>
+        <label><input type="radio" name="topic" id="t-all" value="all" checked><span>全体</span></label>
+        <label><input type="radio" name="topic" id="t-love" value="love"><span>恋</span></label>
+        <label><input type="radio" name="topic" id="t-work" value="work"><span>仕事とお金</span></label>
+      </fieldset>
+      <fieldset class="spreads"><legend>札の並べ方</legend><div id="spreads"></div></fieldset>
+      <label class="check"><input type="checkbox" id="reversed" checked><span>逆位置も使う</span></label>
+      <button class="go" type="submit">札を混ぜる</button>
+    </form>
+  </section>
+
+  <section id="ritual" class="view" hidden>
+    <div class="say"><h2 id="say" tabindex="-1"></h2><p id="saysub" aria-live="polite"></p></div>
+    <div id="cloth"></div>
+    <div class="acts"><button id="stop" class="go" type="button">ここで手を止める</button><button id="auto" class="quiet" type="button" hidden>残りはおまかせで引く</button></div>
+  </section>
+
+  <section id="table" class="view" hidden>
+    <div class="board"><p id="asked"></p><div id="spread"></div></div>
+    <div class="read" id="read"></div>
+  </section>
+
+  <section id="cards" class="view" hidden>
+    <h2>札の図鑑</h2>
+    <div class="topics" id="suits" role="group" aria-label="札の種類"></div>
+    <p id="suitabout"></p>
+    <div id="gallery"></div>
+  </section>
+
+  <section id="diary" class="view" hidden>
+    <h2>日記</h2>
+    <p>占いの結果は、このブラウザの中だけに残ります。</p>
+    <div id="entries"></div>
+  </section>
+</main>
+
+<footer>
+  <p>絵柄は1910年刊『The Pictorial Key to the Tarot』に載ったパメラ・コールマン・スミスの線画をもとにしています。占いは心を映す遊びです。健康、法律、大きなお金のことは専門家に相談してください。</p>
+</footer>
+
+<dialog id="card" aria-labelledby="cardname"></dialog>
+<script src="cards.js"></script>
+<script src="velvet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
