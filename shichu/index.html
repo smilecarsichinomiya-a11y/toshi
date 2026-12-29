@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四柱推命 鑑定書づくり</title>
+<meta name="claude:search" content="占い師や鑑定を販売する人のための四柱推命アプリ。申し込みの文面を貼り付けると、生年月日と時刻から命式、五行、大運、年運、月運を計算し、A4の鑑定書PDFを作る。Four Pillars of Destiny, BaZi, Japanese fortune telling report generator.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Antique&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>四柱推命 鑑定書づくり</h1><p>申し込みを貼り付けて、鑑定書をPDFで保存し、お客さまへ送ります。</p></header>
+<main>
+  <form id="f" autocomplete="off">
+    <details><summary>お客さまに送る申し込み文</summary><pre id="template"></pre><button type="button" class="sub" id="copyT">申し込み文をコピー</button></details>
+    <label for="order">お客さまの返信を貼り付け</label>
+    <textarea id="order" rows="5" placeholder="LINEで届いた返信を、そのまま貼り付けてください"></textarea>
+    <p id="got" role="status"></p>
+    <label for="name">お名前</label><input id="name" maxlength="20">
+    <fieldset class="row"><legend>生年月日</legend>
+      <label for="y">年（西暦）</label><input id="y" inputmode="numeric" maxlength="4" required>
+      <label for="m">月</label><input id="m" inputmode="numeric" maxlength="2" required>
+      <label for="d">日</label><input id="d" inputmode="numeric" maxlength="2" required>
+    </fieldset>
+    <fieldset class="row"><legend>生まれた時刻</legend>
+      <label for="h">時（0〜23）</label><input id="h" inputmode="numeric" maxlength="2">
+      <label for="min">分</label><input id="min" inputmode="numeric" maxlength="2">
+      <label class="check"><input type="checkbox" id="unknown"><span>不明</span></label>
+    </fieldset>
+    <div class="two">
+      <div><label for="pref">生まれた都道府県</label><select id="pref"><option value="">不明・補正しない</option></select></div>
+      <div><label for="male">性別（大運の向きに使用）</label><select id="male"><option value="">選んでください</option><option value="0">女性</option><option value="1">男性</option></select></div>
+      <div><label for="theme">重点を置く内容</label><select id="theme"><option value="life">これからの生き方</option><option value="money">お金</option><option value="love">恋と縁</option><option value="work">仕事</option></select></div>
+      <div><label for="year">運勢を見る年</label><select id="year"></select></div>
+    </div>
+    <label for="question">ご相談（鑑定書に載ります）</label><textarea id="question" rows="2" maxlength="200"></textarea>
+    <label for="comment">相談への個別の答え（なくても作れます）</label><textarea id="comment" rows="5" maxlength="1200"></textarea>
+    <button type="button" class="sub" id="ai" hidden>Claudeに答えの下書きを頼む</button>
+    <label for="brand">鑑定書に載せる屋号</label><input id="brand" maxlength="30" placeholder="例：宵紅">
+    <p id="err" role="alert"></p>
+    <button class="go">鑑定書を作る</button>
+  </form>
+  <section aria-label="鑑定書">
+    <div id="bar" hidden><button class="go" id="pdf" type="button">PDFで保存</button><button class="sub" id="msg" type="button">送付の文をコピー</button><span id="done" role="status"></span></div>
+    <p id="note"></p>
+    <div id="pages"><p class="empty">左の欄に入力して「鑑定書を作る」を押すと、ここに全頁が並びます。</p></div>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="texts.js"></script>
+<script src="document.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
